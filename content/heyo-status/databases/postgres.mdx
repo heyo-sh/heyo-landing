@@ -5,8 +5,8 @@ description: Connect Heyo Status to PostgreSQL and run migrations before deploym
 
 # PostgreSQL
 
-Use PostgreSQL for Vercel or when several app instances need to share status
-history. Start with a [generated project](https://heyo.sh/heyo-status/quickstart)
+Use PostgreSQL on a self-hosted server, or when several app instances need to
+share status history. Start with a [generated project](https://heyo.sh/heyo-status/quickstart)
 using PostgreSQL; it includes `pg`, `drizzle-orm`, routes and a scheduler.
 Its `heyo-status.config.ts` points at an example **local** connection string.
 Replace that before deploying; Heyo Status does not read `DATABASE_URL`
@@ -20,7 +20,7 @@ config, including monitors and cron settings:
 
 ```ts title="heyo-status.config.ts (database setup)"
 import { lazyStatusDatabase } from "@heyo-sh/heyo-status/db/lazy";
-import { postgres } from "@heyo-sh/heyo-status/deployments/vercel";
+import { postgres } from "@heyo-sh/heyo-status/db/postgres";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 
@@ -68,7 +68,8 @@ If the command fails because the connection is missing, check that the
 migration process can reach the database and that
 `heyo-status.config.ts` reads the same credentials as the deployed app.
 If a runtime says a table is missing after deployment, migrate the **same**
-database the app uses; migrating your local PostgreSQL does not migrate Vercel.
+database the app uses; migrating your local PostgreSQL does not migrate the
+production one.
 
 ## 3. Run and upgrade
 
@@ -92,8 +93,7 @@ import { Pool } from "pg";
 const database = postgres(new Pool({ connectionString: process.env.DATABASE_URL }));
 ```
 
-The `/db/postgres` and `/deployments/vercel` imports refer to the same
-adapter. `postgres(client, { migrate: true })` runs migrations on construction;
+`postgres(client, { migrate: true })` runs migrations on construction;
 reserve it for disposable local or test databases, not a shared production
 pool. See [Schema and migrations](https://heyo.sh/heyo-status/databases/schema-and-migrations)
 for the full list.

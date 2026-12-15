@@ -6,8 +6,8 @@ description: Create and customise an Astro status page with create-heyo-status.
 # Astro
 
 Use `create-heyo-status` to generate a server-rendered Astro page, live API,
-React island, database setup and scheduler wiring. Choose a Cloudflare or
-Vercel deployment overlay for production cron jobs. A static Astro build
+React island, database setup and scheduler wiring. Choose the Cloudflare
+deployment overlay for production cron jobs, or self-host it. A static Astro build
 cannot serve current status or run checks. Astro 7 requires Node.js 22.12+
 for local builds and Node deployments.
 
@@ -42,7 +42,7 @@ yarn dev`}
 The generated scripts and CLI require Bun 1.4.3+ even if you use another
 package manager. If you skipped dependency installation, install the project's
 dependencies first. Replace the example monitors in `heyo-status.config.ts`.
-With Vercel/PostgreSQL, `bun dev` starts the local scheduler and `bun run check`
+With SQLite or PostgreSQL, `bun dev` starts the local scheduler and `bun run check`
 runs one check; Cloudflare/D1 uses Worker cron triggers in production instead.
 
 ## Customise the generated Astro project
@@ -57,11 +57,11 @@ runs one check; Cloudflare/D1 uses Worker cron triggers in production instead.
   or Worker `scheduled` handler when changing the app.
 
 On Cloudflare, use HTTP or DNS monitors: Workers cannot run native TCP/TLS
-checks. On Vercel, Astro 7 needs Node.js 22.12+. See the
+checks. Self-hosted, Astro 7 needs Node.js 22.12+. See the
 [Cloudflare](https://heyo.sh/heyo-status/deploying/cloudflare) and
-[Vercel](https://heyo.sh/heyo-status/deploying/vercel) guides before deploying.
+[self-hosting](https://heyo.sh/heyo-status/deploying/self-hosting) guides before deploying.
 
 <RelatedTopics title="Next steps">
   <RelatedTopic icon="cursor" name="Configure monitors" src="https://heyo.sh/heyo-status/manage-status-page/monitors" />
-  <RelatedTopic icon="globe" name="Deploy to Vercel" src="https://heyo.sh/heyo-status/deploying/vercel" />
+  <RelatedTopic icon="globe" name="Deploy to Cloudflare" src="https://heyo.sh/heyo-status/deploying/cloudflare" />
 </RelatedTopics>

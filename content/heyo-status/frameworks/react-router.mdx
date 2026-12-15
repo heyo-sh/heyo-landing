@@ -7,8 +7,8 @@ description: Create and customise a React Router status page with create-heyo-st
 
 Use `create-heyo-status` for a Framework Mode project with the page, API,
 database setup and scheduler wiring already connected. Choose Cloudflare
-(D1 and Worker cron triggers) or Vercel (PostgreSQL and Vercel Cron) for a
-production deployment. Installing only the library does not schedule checks.
+(D1 and Worker cron triggers) for a production deployment, or self-host it with
+SQLite or PostgreSQL. Installing only the library does not schedule checks.
 
 ## Create a project
 
@@ -41,7 +41,7 @@ yarn dev`}
 The generated scripts and CLI require Bun 1.4.3+ even if you use another
 package manager. If you skipped dependency installation, install the project's
 dependencies first. Replace the example monitors in `heyo-status.config.ts`.
-With Vercel/PostgreSQL, `bun dev` starts the local scheduler and `bun run check`
+With SQLite or PostgreSQL, `bun dev` starts the local scheduler and `bun run check`
 runs one check; Cloudflare/D1 uses Worker cron triggers in production instead.
 
 ## Customise the generated React Router project
@@ -55,9 +55,9 @@ runs one check; Cloudflare/D1 uses Worker cron triggers in production instead.
   or Worker `scheduled` handler when changing the app.
 
 On Cloudflare, use HTTP or DNS monitors: Workers cannot run native TCP/TLS
-checks. On Vercel, those checks need Node.js 20.19+. See the
+checks. Self-hosted, those checks need Node.js 20.19+. See the
 [Cloudflare](https://heyo.sh/heyo-status/deploying/cloudflare) and
-[Vercel](https://heyo.sh/heyo-status/deploying/vercel) guides before deploying.
+[self-hosting](https://heyo.sh/heyo-status/deploying/self-hosting) guides before deploying.
 
 <RelatedTopics title="Next steps">
   <RelatedTopic icon="cursor" name="Configure checks" src="https://heyo.sh/heyo-status/manage-status-page/checks" />

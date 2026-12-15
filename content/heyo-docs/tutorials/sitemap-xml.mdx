@@ -42,8 +42,7 @@ change frequency.
 
 Build the model from the generated MDX pages and OpenAPI documents, then pass
 its paths to `sitemapXml()`. The virtual modules are provided by the Heyo Docs
-integration for React Router and Astro; the Next.js starter exposes the same
-data through `app/lib/docs.ts`.
+integration for React Router and Astro.
 
 ### React Router
 
@@ -107,29 +106,3 @@ export const GET: APIRoute = ({ request }) => {
 
 Astro maps the file to `/sitemap.xml`; with static output, it is generated as
 a build artifact.
-
-### Next.js
-
-Create `app/sitemap.xml/route.ts`:
-
-```ts title="app/sitemap.xml/route.ts"
-import { sitemapXml } from "@heyo-sh/heyo-docs/seo";
-
-import { config, docsModel } from "../lib/docs";
-
-export function GET(request: Request) {
-  const siteUrl = config.siteUrl ?? new URL(request.url).origin;
-
-  return new Response(
-    sitemapXml(
-      siteUrl,
-      [...docsModel.pages, ...docsModel.endpoints].map((page) => page.slug),
-    ),
-    { headers: { "content-type": "application/xml; charset=utf-8" } },
-  );
-}
-```
-
-`docsModel` must be built from the generated server-side page registry and
-OpenAPI documents, as in the Next.js starter. This ensures generated operation
-pages appear in the sitemap too.

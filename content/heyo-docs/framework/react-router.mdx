@@ -295,7 +295,7 @@ The Markdown mirror resource route and `POST /heyo-docs-internal/ai-chat` also
 run on demand. The AI route exists only when `ai.chat` is configured. Neither
 is involved in rendering documentation HTML or loading endpoint data.
 
-Cloudflare and Vercel overlays host this route in their respective runtime;
+The Cloudflare overlay hosts this route in its Worker runtime;
 the static pages and JSON assets are still delivered by the platform CDN. If
 interactive requests are unnecessary, the route can be removed without
 affecting the generated documentation.

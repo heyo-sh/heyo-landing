@@ -7,7 +7,7 @@ description: What a scheduled check stores, when it alerts and what happens if i
 
 Adding a monitor to `heyo-status.config.ts` doesn't start it. A scheduler or
 manual trigger must call `statusPage.cron.runChecks()`. The local dev script,
-Cloudflare and Vercel cron, `node-cron`, CLI and admin endpoint all use this
+Cloudflare cron, `node-cron`, CLI and admin endpoint all use this
 same operation.
 
 ## Run one check batch

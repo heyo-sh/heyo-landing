@@ -14,8 +14,8 @@ install packages with npm, pnpm or Yarn.
 ## Create a project
 
 Choose a framework, theme, deployment target, database and package manager when
-prompted. Cloudflare uses D1, Vercel uses PostgreSQL, and **Configure later**
-supports SQLite or PostgreSQL for self-hosting.
+prompted. Cloudflare uses D1, and **Configure later** supports SQLite or
+PostgreSQL for self-hosting.
 
 <CodeBlockGroup defaultValue="bun" variant="line">
   <CodeBlock language="bash" title="bun">
@@ -42,7 +42,7 @@ bun dev
 ```
 
 If you skipped dependency installation in the creator, install the project's
-dependencies first. With SQLite or Vercel/PostgreSQL, `bun dev` starts a local
+dependencies first. With SQLite or PostgreSQL, `bun dev` starts a local
 scheduler and runs the first check. Cloudflare/D1 projects migrate local D1
 and start the framework dev server instead; deployed Workers use cron triggers.
 The Cloudflare starter has no `check` or `db:seed` scripts.
@@ -67,7 +67,7 @@ curl http://localhost:3000/api/heyo-status/status/summary
 ```
 
 `/healthz` does not verify the database or the scheduler; check the summary
-after a check has run. With SQLite or Vercel/PostgreSQL, `bun run check` runs
+after a check has run. With SQLite or PostgreSQL, `bun run check` runs
 a check on demand. Apply PostgreSQL migrations before deploying. With
 Cloudflare/D1, follow the [Worker and Wrangler instructions](https://heyo.sh/heyo-status/deploying/cloudflare)
 for local and remote migrations.
@@ -75,14 +75,12 @@ for local and remote migrations.
 ## Next steps
 
 See how to customise the generated project for
-[React Router](https://heyo.sh/heyo-status/frameworks/react-router),
-[Next.js](https://heyo.sh/heyo-status/frameworks/nextjs) or
+[React Router](https://heyo.sh/heyo-status/frameworks/react-router) or
 [Astro](https://heyo.sh/heyo-status/frameworks/astro). For commands, global
 CLI installation and exit codes, see the
 [CLI guide](https://heyo.sh/heyo-status/cli). Direct `heyo-status …` commands
 in your shell need a global install and Bun 1.4.3+; generated package scripts
 use the project-local binary.
 
-Choose your deployment target: [Cloudflare](https://heyo.sh/heyo-status/deploying/cloudflare),
-[Vercel](https://heyo.sh/heyo-status/deploying/vercel) or
-[self-hosting](https://heyo.sh/heyo-status/deploying/self-hosting).
+Choose your deployment target: [Cloudflare](https://heyo.sh/heyo-status/deploying/cloudflare)
+or [self-hosting](https://heyo.sh/heyo-status/deploying/self-hosting).

@@ -118,32 +118,3 @@ export const GET: APIRoute = ({ request }) => {
 ```
 
 Astro maps this file to `/robots.txt` and emits it during a static build.
-
-### Next.js
-
-Create `app/robots.txt/route.ts`:
-
-```ts title="app/robots.txt/route.ts"
-import { config } from "../lib/docs";
-
-export function GET(request: Request) {
-  const siteUrl = config.siteUrl ?? new URL(request.url).origin;
-
-  return new Response(
-    [
-      "User-agent: *",
-      "Allow: /",
-      "Disallow: /__heyo-docs/",
-      "Disallow: /heyo-docs-internal/",
-      "",
-      `Sitemap: ${siteUrl}/sitemap.xml`,
-      "",
-    ].join("\n"),
-    { headers: { "content-type": "text/plain; charset=utf-8" } },
-  );
-}
-```
-
-`config` is the same Heyo Docs configuration used to build the documentation
-model. Import it directly from `heyo-docs.config.ts` instead if the project
-does not have the starter's `app/lib/docs.ts` helper.

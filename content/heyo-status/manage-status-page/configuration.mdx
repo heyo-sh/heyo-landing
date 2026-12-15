@@ -45,7 +45,6 @@ ignored; the result is a `StatusPage`.
 | `siteUrl`       | `string`                                    | —                                    | Canonical HTTP(S) base URL. No query string or fragment.           |
 | `basePath`      | `string`                                    | `"/api/heyo-status"`                 | Mount point of the catch-all route; stripped before routing.       |
 | `adminToken`    | `string`                                    | —                                    | Bearer token for `/admin/*`; omitted means disabled.               |
-| `cronSecret`    | `string`                                    | —                                    | Bearer secret for Vercel cron routes; omitted means disabled.       |
 | `theme`         | `"slate" \| "fern" \| "onyx" \| "dune" \| "reed"` | `"slate"`                      | Bundled layout and its tokens.                                     |
 | `colors`        | `{ primary?, secondary? }`                  | `{}`                                 | CSS colour overrides applied as tokens.                            |
 | `mode`          | `"system" \| "light" \| "dark"`             | `"system"`                           | Initial colour mode.                                               |
@@ -106,7 +105,6 @@ export const statusPage = heyoStatus({
   siteUrl: "https://status.acme.com",
   basePath: "/api/heyo-status",
   // adminToken: "your-private-token",
-  // cronSecret: "match-the-CRON_SECRET-configured-on-Vercel",
 
   theme: "slate",
   mode: "system",
@@ -185,14 +183,12 @@ await statusPage.cron.runChecks();
 ## Configuration sources
 
 Heyo Status does not read environment variables as implicit defaults. Set
-`adminToken` and (on Vercel) `cronSecret` explicitly in the config; leave them
-out to keep the corresponding routes closed. Configure the database path or
+`adminToken` explicitly in the config; leave it out to keep the management
+routes closed. Configure the database path or
 connection string in `heyo-status.config.ts` too. Never commit production
 credentials: load them from a private secret source in your config if needed. The CLI uses `heyo-status.config.ts` by default; pass
 `--config` for another file or `dev --port` to change the standalone port
-(default `3000`). Vercel's own `CRON_SECRET` is a platform requirement: its
-value must match `cronSecret` in the config, but the handler does not read it
-from the environment.
+(default `3000`).
 
 ## Common validation errors
 

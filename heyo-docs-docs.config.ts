@@ -6,7 +6,7 @@ export default heyoDocs({
   siteUrl: "https://heyo.sh/heyo-docs",
   title: "Heyo Docs",
   description:
-    "A themeable documentation toolkit for React Router, Next.js, and Astro.",
+    "A themeable documentation toolkit for React Router and Astro.",
   content: "content/heyo-docs",
   theme: "heyo",
   navigation: [
@@ -97,13 +97,12 @@ export default heyoDocs({
           pages: [
             "framework/react-router",
             "framework/astro",
-            "framework/nextjs",
           ],
         },
         {
           section: "Deploying",
           icon: "globe",
-          pages: ["deploying/cloudflare", "deploying/vercel"],
+          pages: ["deploying/cloudflare"],
         },
         {
           section: "Tutorials",

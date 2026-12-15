@@ -32,7 +32,7 @@ dependency and import from it.
 | ---------------- | -------------------------------------------------------------- |
 | **React**        | `^19.0.0` — peer dependency, `ref`-as-prop throughout          |
 | **Tailwind CSS** | `^4.1.0` — peer dependency, tokens declared with `@theme`      |
-| **Bundler**      | Anything with `exports` support: Vite, Next.js, Rspack, Parcel |
+| **Bundler**      | Anything with `exports` support: Vite, Rspack, Parcel          |
 
 Base UI, `clsx`, `class-variance-authority` and `tailwind-merge` are bundled as
 regular dependencies. You never install or configure them.
@@ -70,8 +70,8 @@ export function Toolbar() {
 }
 ```
 
-Every module ships with a `"use client"` banner, so components drop into the
-Next.js App Router and React Server Components without a wrapper.
+Every module ships with a `"use client"` banner, so components drop into React
+Server Components without a wrapper.
 
 ## Importing
 
@@ -107,7 +107,6 @@ it.
 
 | Framework            | What to do                                                                                                         |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Next.js (App Router) | Import the stylesheet from `app/globals.css`. Components carry `"use client"`, so a server component renders them. |
 | Vite / React Router  | Import the stylesheet once from the entry module. Nothing else is needed.                                          |
 | Astro                | Render heyo-ui inside a React island; interactive components need a client directive.                              |
 

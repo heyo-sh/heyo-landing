@@ -113,24 +113,3 @@ export const GET: APIRoute = ({ request }) => {
 ```
 
 Astro emits this route at build time when the project uses static output.
-
-### Next.js
-
-Create `app/rss.xml/route.ts`:
-
-```ts title="app/rss.xml/route.ts"
-import { rssXml } from "@heyo-sh/heyo-docs/rss";
-
-import { config, markdownPages } from "../lib/docs";
-
-export function GET(request: Request) {
-  const siteUrl = config.siteUrl ?? new URL(request.url).origin;
-
-  return new Response(rssXml(markdownPages, config, siteUrl), {
-    headers: { "content-type": "application/rss+xml; charset=utf-8" },
-  });
-}
-```
-
-The starter calls its generated server-side registry `markdownPages`; it is the
-frontmatter-free page data used by both RSS and the AI-facing resources.

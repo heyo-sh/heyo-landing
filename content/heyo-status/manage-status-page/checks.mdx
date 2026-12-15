@@ -69,7 +69,7 @@ combined with OR, as in classic cron.
 | `0 9 * * 1-5`    | 09:00 UTC on weekdays         |
 
 <Callout type="warning" title="Platform minimums apply">
-  Cloudflare and Vercel schedule cron on their own cadence and will not run a
+  Cloudflare schedules cron on its own cadence and will not run a
   trigger more often than their plan allows. A one-minute interval is a local
   development convenience, not a guarantee in production.
 </Callout>
@@ -113,7 +113,7 @@ cache: { snapshotTtlMs: 30_000 }
   After an out-of-band write, call `statusPage.api.invalidate()` yourself.
 
 <Callout type="info" title="Serverless caches are per-instance">
-  On Cloudflare Workers and Vercel functions the cache lives inside one
+  On Cloudflare Workers the cache lives inside one
   isolate or instance. It still removes most repeated reads inside a burst,
   but it is not a shared cache and does not need to be invalidated across
   instances.
@@ -124,20 +124,11 @@ cache: { snapshotTtlMs: 30_000 }
 <CodeBlockGroup defaultValue="heyo-status">
   <CodeBlock language="bash" title="heyo-status">
     {`# Runs the framework dev server and all three jobs.
-heyo-status dev -- next dev`}
+heyo-status dev -- react-router dev`}
   </CodeBlock>
   <CodeBlock language="jsonc" title="Cloudflare">
     {`// wrangler.jsonc
 { "triggers": { "crons": ["*/5 * * * *", "10 0 * * *", "0 3 * * *"] } }`}
-  </CodeBlock>
-  <CodeBlock language="json" title="Vercel">
-    {`{
-  "crons": [
-    { "path": "/api/cron/checks", "schedule": "*/5 * * * *" },
-    { "path": "/api/cron/summarize", "schedule": "10 0 * * *" },
-    { "path": "/api/cron/cleanup", "schedule": "0 3 * * *" }
-  ]
-}`}
   </CodeBlock>
   <CodeBlock language="ts" title="Self-hosted">
     {`import { scheduleStatusPage } from "@heyo-sh/heyo-status/deployments/node";
