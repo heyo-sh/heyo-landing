@@ -75,3 +75,6 @@ bun run deploy
 ```
 
 `bun run deploy` publishes the built Worker and static assets through Wrangler.
+You rarely need it: every push to `main` is deployed by the **Deploy** workflow,
+and Dependabot opens daily pull requests for new `@heyo-sh/*` releases, which
+merge themselves once CI passes and are then deployed the same way.
