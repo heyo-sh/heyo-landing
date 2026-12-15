@@ -88,15 +88,12 @@ foreground, card, popover, primary, secondary, muted, accent, destructive,
 border, input, ring, sidebar, and radius values. Override the variables rather
 than trying to restyle generated markup one component at a time.
 
-The equivalent stylesheet is `app/app.css` in generated Next.js projects and
-`src/styles/app.css` in generated Astro projects.
+The equivalent stylesheet is `src/styles/app.css` in generated Astro projects.
 
 ## How theme styles load
 
 React Router and Astro projects import `virtual:heyo-docs-theme.css` from their
-root document. Next.js projects import the generated
-`app/_heyo-docs/theme.css` file from `app/layout.tsx`. The official templates
-already contain these imports, so changing `theme` updates the stylesheet with
+root document. The official templates already contain these imports, so changing `theme` updates the stylesheet with
 the rest of the generated documentation model.
 
 Do not import `@heyo-sh/heyo-docs/theme/*.css` again in a generated project:

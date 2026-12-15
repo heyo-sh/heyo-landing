@@ -147,36 +147,6 @@ export const GET: APIRoute = () =>
 export const POST: APIRoute = ({ request }) => handleOpenApiRequest(request);
 ```
 
-### Next.js
-
-Create `app/lib/openapi-request.ts`:
-
-```ts title="app/lib/openapi-request.ts"
-import { handleOpenApiRequest as forwardOpenApiRequest } from "@heyo-sh/heyo-docs/openapi/request";
-
-import { docsModel } from "./docs";
-
-export async function handleOpenApiRequest(request: Request) {
-  if (request.method !== "POST")
-    return new Response("Method Not Allowed", {
-      headers: { Allow: "POST" },
-      status: 405,
-    });
-
-  return forwardOpenApiRequest(request, docsModel.endpoints);
-}
-```
-
-Then create `app/heyo-docs-internal/openapi-request/route.ts`:
-
-```ts title="app/heyo-docs-internal/openapi-request/route.ts"
-import { handleOpenApiRequest } from "../../lib/openapi-request";
-
-export async function POST(request: Request) {
-  return handleOpenApiRequest(request);
-}
-```
-
 The Astro route needs a deployment adapter. `export const prerender = false`
 keeps it on demand while the rest of the site stays on `output: "static"`, which
 is exactly how the generated template is configured. In a custom `DocsApp`

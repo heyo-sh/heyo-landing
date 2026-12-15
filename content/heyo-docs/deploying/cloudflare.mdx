@@ -14,7 +14,7 @@ Chat.
 ## Create a Cloudflare project
 
 Pass the deployment target to `create-heyo-docs`. Cloudflare is supported by
-React Router, Astro, and Next.js:
+React Router and Astro:
 
 <CodeBlockGroup defaultValue="bun" variant="line">
   <CodeBlock language="bash" title="bun">
@@ -38,7 +38,6 @@ uses the appropriate integration:
 | --- | --- |
 | React Router | Cloudflare Worker and `@cloudflare/vite-plugin` |
 | Astro | `@astrojs/cloudflare` |
-| Next.js | OpenNext for Cloudflare |
 
 ## Set the production URL
 
@@ -79,15 +78,10 @@ bun run deploy`}
 bun run build
 bun run deploy`}
   </CodeBlock>
-  <CodeBlock language="bash" title="Next.js">
-    {`bun run typecheck
-bun run deploy`}
-  </CodeBlock>
 </CodeBlockGroup>
 
 For React Router, Wrangler deploys the Worker and the built client assets.
-Astro writes the deployable Worker configuration during `bun run build`.
-Next.js runs the OpenNext build as part of `bun run deploy`. Set a stable,
+Astro writes the deployable Worker configuration during `bun run build`. Set a stable,
 project-specific Worker `name` in `wrangler.jsonc` before the first shared
 release.
 

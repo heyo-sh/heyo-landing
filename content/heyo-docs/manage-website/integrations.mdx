@@ -126,42 +126,10 @@ import { IntegrationScripts } from "@heyo-sh/heyo-docs/integrations";
 </html>
 ```
 
-### Next.js
-
-In `app/layout.tsx`, render both placements in `RootLayout`:
-
-```tsx title="app/layout.tsx"
-import type { ReactNode } from "react";
-import { IntegrationScripts } from "@heyo-sh/heyo-docs/integrations";
-
-import config from "../heyo-docs.config";
-
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        {/* Existing metadata and theme bootstrap… */}
-        <IntegrationScripts
-          integrations={config.integrations}
-          placement="head"
-        />
-      </head>
-      <body>
-        <IntegrationScripts
-          integrations={config.integrations}
-          placement="body"
-        />
-        {children}
-      </body>
-    </html>
-  );
-}
-```
-
 The official templates already include this renderer. When adapting an
 existing application, add it before expecting an `integrations` entry to load.
-React Router and Next.js can perform client-side transitions; providers that
-need special SPA treatment are called out below.
+React Router can perform client-side transitions; providers that need special
+SPA treatment are called out below.
 
 ## Analytics
 

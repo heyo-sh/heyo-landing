@@ -70,8 +70,8 @@ sqlite({ client: existingBunDatabase, migrate: false });
 
 `file` defaults to `"status.sqlite"`. Pass an existing `bun:sqlite` client if
 you manage its lifecycle yourself; `client` and `file` cannot be combined.
-`:memory:` is lost when the process ends. Neither Vercel nor Cloudflare Workers
-provides the persistent local disk this adapter needs: use
+`:memory:` is lost when the process ends. Cloudflare Workers do not provide the
+persistent local disk this adapter needs: use
 [PostgreSQL](https://heyo.sh/heyo-status/databases/postgres) or
 [D1](https://heyo.sh/heyo-status/databases/d1) instead.
 

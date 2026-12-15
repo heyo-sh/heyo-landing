@@ -46,29 +46,22 @@ Tabs can make an overview feel more like a tailored guide when every platform
 has the same goal but a different starting point.
 
 <CodeSnippet
-  code={`<Tabs defaultValue="vercel" variant="line">
-  <Tab title="Vercel" value="vercel">
-    <Callout type="tip" title="Best for Next.js">
-      Connect the repository and let Vercel detect the framework automatically.
-    </Callout>
-  </Tab>
+  code={`<Tabs defaultValue="cloudflare" variant="line">
   <Tab title="Cloudflare" value="cloudflare">
-    Deploy the generated site to Pages when your team already uses Cloudflare.
+    <Callout type="tip" title="Best for server routes">
+      Deploy the generated Worker when the site needs AI Chat or other routes.
+    </Callout>
   </Tab>
   <Tab title="Static host" value="static">
     Upload the build output to any host that serves static files.
   </Tab>
 </Tabs>`}
 >
-  <Tabs defaultValue="vercel" variant="line">
-    <Tab title="Vercel" value="vercel">
-      <Callout type="tip" title="Best for Next.js">
-        Connect the repository and let Vercel detect the framework
-        automatically.
-      </Callout>
-    </Tab>
+  <Tabs defaultValue="cloudflare" variant="line">
     <Tab title="Cloudflare" value="cloudflare">
-      Deploy the generated site to Pages when your team already uses Cloudflare.
+      <Callout type="tip" title="Best for server routes">
+        Deploy the generated Worker when the site needs AI Chat or other routes.
+      </Callout>
     </Tab>
     <Tab title="Static host" value="static">
       Upload the build output to any host that serves static files.

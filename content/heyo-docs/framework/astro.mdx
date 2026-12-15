@@ -266,9 +266,9 @@ configured; without that configuration it returns a 404 and the provider
 runtime is never loaded.
 
 Astro still needs a deployment adapter for this route. The generated project
-uses the Node adapter by default; the Cloudflare and Vercel deployment overlays
-replace it with their respective adapter. Static pages and endpoint JSON remain
-cacheable assets on all three targets.
+uses the Node adapter by default; the Cloudflare deployment overlay replaces it
+with `@astrojs/cloudflare`. Static pages and endpoint JSON remain cacheable
+assets on both targets.
 
 ### Operational implications
 

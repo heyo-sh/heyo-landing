@@ -6,7 +6,7 @@ export default heyoDocs({
   siteUrl: "https://heyo.sh/heyo-status",
   title: "Heyo Status",
   description:
-    "A themeable, TypeScript-first status page for React Router, Next.js and Astro.",
+    "A themeable, TypeScript-first status page for React Router and Astro.",
   content: "content/heyo-status",
   theme: "heyo",
   ai: docsAi,
@@ -48,7 +48,6 @@ export default heyoDocs({
           icon: "gitRepository",
           pages: [
             "frameworks/react-router",
-            "frameworks/nextjs",
             "frameworks/astro",
           ],
         },
@@ -67,7 +66,6 @@ export default heyoDocs({
           icon: "globe",
           pages: [
             "deploying/cloudflare",
-            "deploying/vercel",
             "deploying/self-hosting",
           ],
         },

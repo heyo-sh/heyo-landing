@@ -111,8 +111,8 @@ host root.
 ## Keep configuration and framework glue aligned
 
 The generated React Router project imports this configuration in `vite.config.ts`,
-`app/root.tsx`, and `app/routes/docs.tsx`. Generated Next.js and Astro
-projects follow the same pattern with their framework-specific integration.
+`app/root.tsx`, and `app/routes/docs.tsx`. Generated Astro projects follow
+the same pattern with their framework-specific integration.
 When changing `content`, `theme`, header links, or an OpenAPI section, every
 adapter receives the exported result of `heyoDocs(...)` automatically.
 

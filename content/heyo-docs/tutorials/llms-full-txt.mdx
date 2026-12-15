@@ -89,24 +89,6 @@ export const GET: APIRoute = ({ request }) => {
 
 Astro creates the equivalent `/llms-full.txt` file during a static build.
 
-### Next.js
-
-Create `app/llms-full.txt/route.ts`:
-
-```ts title="app/llms-full.txt/route.ts"
-import { llmsFull } from "@heyo-sh/heyo-docs/llm";
-
-import { config, markdownPages } from "../lib/docs";
-
-export function GET(request: Request) {
-  const siteUrl = config.siteUrl ?? new URL(request.url).origin;
-
-  return new Response(llmsFull(markdownPages, siteUrl), {
-    headers: { "content-type": "text/plain; charset=utf-8" },
-  });
-}
-```
-
 Publish [`.md` endpoints](https://heyo.sh/heyo-docs/tutorials/markdown-endpoints)
 and [`llms.txt`](https://heyo.sh/heyo-docs/tutorials/llms-txt) as well, so
 agents can select a smaller source when the full corpus is unnecessary.

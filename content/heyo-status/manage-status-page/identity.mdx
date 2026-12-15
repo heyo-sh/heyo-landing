@@ -50,8 +50,8 @@ basePath: "/api/heyo-status",
 
 The default is `/api/heyo-status`. All public and admin endpoints are mounted
 under it. If you change it, change the framework catch-all route at the same
-time (for example, `app/status-api/[...path]/route.ts` for Next.js with
-`basePath: "/status-api"`). The path must start with `/`, must not equal `/`,
+time (for example, the `api.heyo-status.$` route becomes `status-api.$` in
+React Router with `basePath: "/status-api"`). The path must start with `/`, must not equal `/`,
 and cannot contain `//`, a query or a fragment.
 
 <Callout type="info" title="Metadata lives in your framework shell">
