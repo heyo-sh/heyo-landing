@@ -8,14 +8,14 @@ description: Define documentation-wide defaults, structure, and links in one val
 Heyo Docs reads the site model from `heyo-docs.config.ts` in the application
 root. The framework integration, the documentation UI, and the build use the
 same validated object, so navigation, metadata, generated routes, and the
-theme do not need separate configuration.
+appearance do not need separate configuration.
 
 Every generated project keeps that file beside `package.json` and points it at
 the local `content` directory.
 
 ## Start with the site model
 
-New projects need only site identity and a theme. `content` defaults to
+New projects need only site identity. `content` defaults to
 `"content"`, while an omitted `groups` list produces an alphabetical
 **Documentation** sidebar from the scanned MDX pages. Add explicit groups only
 when you need a curated order, nested sections, a changelog, or OpenAPI.
@@ -26,7 +26,6 @@ import { heyoDocs } from "@heyo-sh/heyo-docs/config";
 export default heyoDocs({
   title: "Acme Docs",
   description: "Guides and API reference for Acme.",
-  theme: "grain",
   mode: "system",
   branding: {
     name: "Acme",
@@ -51,7 +50,6 @@ configuration for Vite and another for the rendered application.
 | `content`      | Directory containing MDX files and content-relative OpenAPI documents.            | `content`                                        |
 | `title`        | Default document title and site name used by metadata.                            | `Heyo Documentation`                             |
 | `description`  | Default site and page description when a page does not provide one.               | `Clear, focused documentation for your project.` |
-| `theme`        | Built-in visual theme: `grain`, `shade`, `moss`, or `heyo`.                       | `grain`                                          |
 | `mode`         | Initial color preference: `system`, `light`, or `dark`.                           | `system`                                         |
 | `colors`       | Optional `primary` and `secondary` CSS color overrides.                           | `{}`                                             |
 | `navigation`   | Serializable header links: `{ label, href, variant? }[]`.                         | `[]`                                             |
@@ -113,7 +111,7 @@ host root.
 The generated React Router project imports this configuration in `vite.config.ts`,
 `app/root.tsx`, and `app/routes/docs.tsx`. Generated Astro projects follow
 the same pattern with their framework-specific integration.
-When changing `content`, `theme`, header links, or an OpenAPI section, every
+When changing `content`, `mode`, header links, or an OpenAPI section, every
 adapter receives the exported result of `heyoDocs(...)` automatically.
 
 Do not mutate the object after it has been validated. Exporting a plain,

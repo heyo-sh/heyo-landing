@@ -1,6 +1,6 @@
 ---
 title: Fonts
-description: Change the project-level font import and --heyo-docs-font-family token used by built-in themes.
+description: Change the project-level font import and the --heyo-docs-font-family token used by the documentation interface.
 ---
 
 # Fonts
@@ -9,7 +9,7 @@ Fonts are selected by the application, not by `heyo-docs.config.ts`. This keeps
 font files statically imported and lets the chosen framework bundle only the
 family the documentation actually uses.
 
-The supplied projects use Figtree Variable and expose it to the active theme through the
+The supplied projects use Figtree Variable and expose it to the documentation interface through the
 `--heyo-docs-font-family` CSS custom property.
 
 ## Find the application stylesheet
@@ -20,8 +20,7 @@ The supplied projects use Figtree Variable and expose it to the active theme thr
 | Astro        | `src/styles/app.css` |
 
 Each generated stylesheet imports a Fontsource package and sets the custom
-property. The framework root separately loads the stylesheet generated for the
-selected Heyo Docs theme:
+property. The framework root separately loads the Heyo Docs stylesheet:
 
 ```css
 @import "@fontsource-variable/figtree";
@@ -31,7 +30,7 @@ selected Heyo Docs theme:
 }
 ```
 
-The built-in themes map that variable to their sans and heading font tokens.
+The interface maps that variable to its sans and heading font tokens.
 It is also used by Mermaid diagrams, so a single change keeps prose, controls,
 and diagrams visually consistent.
 
@@ -73,11 +72,12 @@ starter stylesheet was left unchanged.
 
 ## Separate body and code fonts when needed
 
-The code blocks in the built-in themes use a monospace system font stack
-independently of `--heyo-docs-font-family`. This preserves source-code
+Code blocks use the monospace stack in `--heyo-docs-font-mono` (JetBrains
+Mono, then the system monospace fonts), independently of
+`--heyo-docs-font-family`. This preserves source-code
 alignment even when the documentation uses a display-oriented body family.
 
-If a project needs a custom code font, override the code-block font rule in
-the application stylesheet and check wrapping, line numbers, copy controls,
+If a project needs a custom code font, set `--heyo-docs-font-mono` in the
+application stylesheet and check wrapping, line numbers, copy controls,
 and both color modes. A monospaced family with clear punctuation and
 distinguishable characters is more important than matching the body font.

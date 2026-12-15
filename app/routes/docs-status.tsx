@@ -6,7 +6,6 @@ import {
 } from "@heyo-sh/heyo-docs/model";
 import { changelogGroupForPage } from "@heyo-sh/heyo-docs/navigation";
 import { docsSeoMeta } from "@heyo-sh/heyo-docs/seo/react-router";
-import { heyoTheme } from "@heyo-sh/heyo-docs/theme/heyo";
 import { useDocsTheme } from "@heyo-sh/heyo-docs/theme/provider";
 import {
   Link,
@@ -51,6 +50,16 @@ const RouterLink = forwardRef<HTMLAnchorElement, ComponentPropsWithoutRef<"a">>(
   },
 );
 
+/**
+ * Pages that no longer exist, permanently redirected to where their topic is
+ * covered now, so links and search results that still point at them land on a
+ * page instead of a 404. Heyo Status no longer supports Next.js or Vercel.
+ */
+const MOVED_PAGES: Record<string, string> = {
+  "/frameworks/nextjs": "/frameworks/react-router",
+  "/deploying/vercel": "/deploying/cloudflare",
+};
+
 function model() {
   return createDocsModel(config, pages, [], openApiEndpoints);
 }
@@ -62,6 +71,9 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const docs = model();
   const page = findDocsPage(docs.pages, pathname);
   const endpoint = findOpenApiEndpoint(docs.endpoints, pathname);
+  const moved = MOVED_PAGES[pathname];
+  if (!page && !endpoint && moved)
+    throw redirect(`${DOCS_BASE_PATH}${moved}/`, 301);
   if (!page && !endpoint) throw new Response("Not Found", { status: 404 });
   return {};
 }
@@ -119,7 +131,6 @@ function DocsShell({ pathname }: { pathname: string }) {
       openApiEndpoints={openApiEndpoints}
       pages={pages}
       pathname={pathname}
-      theme={heyoTheme}
       isDark={mounted ? resolvedTheme === "dark" : undefined}
       onThemeToggle={mounted ? toggleTheme : undefined}
     />

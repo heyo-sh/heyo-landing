@@ -11,8 +11,8 @@ search provider, API key, or search endpoint to configure.
 
 ## Use the built-in search
 
-Every `create-heyo-docs` starter connects its selected theme to the built-in
-search UI. The dialog is available from the navigation and opens with
+Every `create-heyo-docs` starter includes the built-in search UI. The dialog
+is available from the sidebar and opens with
 <kbd>⌘ K</kbd> on macOS or <kbd>Ctrl K</kbd> on other systems. Readers can use
 the arrow keys to choose a result and <kbd>Enter</kbd> to open it.
 
@@ -24,10 +24,6 @@ the arrow keys to choose a result and <kbd>Enter</kbd> to open it.
 ```bash
 bun create @heyo-sh/heyo-docs my-docs --template react-router
 ```
-
-The same built-in search is available in every bundled theme: Grain, Shade,
-Moss, and Heyo. When you compose a custom theme, include its `Search` component
-to expose the same local data to readers.
 
 ## What search indexes
 
@@ -67,8 +63,8 @@ available to anyone who can load the documentation application.
 
 ## Build a custom search experience
 
-The search engine is exported separately from the theme UI. Use it when a
-custom theme needs a different interaction while keeping the same matching,
+The search engine is exported separately from the documentation UI. Use it
+when an application needs a different interaction while keeping the same matching,
 ranking, and result limit:
 
 ```ts

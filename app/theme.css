@@ -6,8 +6,8 @@
  * site, and the heyo-ui tokens the component documentation previews need. One
  * entry means one `@layer theme`, one preflight, and no duplicated utilities.
  *
- * The `heyo` documentation theme is modelled on heyo-ui, so the two agree on
- * the type scale, the shadows and the radii. Nothing has to be scoped: a
+ * Heyo Docs is built on heyo-ui, so the two agree on the type scale, the
+ * shadows and the radii. Nothing has to be scoped: a
  * preview and the page around it are measured with the same ruler.
  */
 

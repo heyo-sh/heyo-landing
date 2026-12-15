@@ -1,18 +1,17 @@
 ---
 title: Header and Footer
-description: Add serializable header links and optional website or GitHub links to the theme sidebar footer.
+description: Add serializable header links and optional website or GitHub links to the sidebar footer.
 ---
 
 # Header and Footer
 
-The built-in themes keep global actions deliberately compact. The header always
-contains the linked brand mark and can display configured links. The sidebar
-footer can show website and GitHub links. Grain keeps the color-mode toggle
-there; Moss, Shade, and Heyo place that toggle in the header.
+The documentation interface keeps global actions deliberately compact. The
+header contains the breadcrumb, any configured links, and the color-mode
+toggle. The sidebar footer can show website and GitHub links.
 
 ## Add header links
 
-Use `navigation` for links in the theme's header slot. It is declarative and
+Use `navigation` for links in the header. It is declarative and
 serializable, so the same configuration works in React Router and Astro
 without passing JSX through a browser-data module.
 
@@ -32,7 +31,7 @@ framework's configured documentation link component. HTTP(S) links open as
 ordinary external links in a new tab with `rel="noreferrer"`.
 
 Every item renders as a button. `variant` accepts the same values as the
-theme's `Button` component — `link` (the default), `primary`, `secondary`,
+heyo-ui `Button` component — `link` (the default), `primary`, `secondary`,
 `outline`, `ghost`, `destructive`, and `icon` — so a single call to action can
 stand out next to plain links:
 
@@ -58,8 +57,7 @@ a status page, or a GitHub repository.
 `navigation` deliberately does not accept React elements, menus, user state,
 or arbitrary scripts. That keeps `heyo-docs.config.ts` portable across build
 and browser environments. For a signed-in menu, a custom CTA, or a different
-header structure, compose it in the application shell or supply theme
-components to `DocsApp`. Do not create a second Heyo Docs configuration merely
+header structure, compose it in the application shell around `DocsApp`. Do not create a second Heyo Docs configuration merely
 to add header UI.
 
 ## Configure footer links
@@ -75,14 +73,12 @@ export default heyoDocs({
 });
 ```
 
-Both values must be absolute URLs. When set, every built-in theme renders
+Both values must be absolute URLs. When set, the sidebar footer renders
 recognizable globe and GitHub icon buttons that open in a new tab with
-`rel="noreferrer"`. Grain keeps its color-mode button at the other edge of the
-footer; Moss, Shade, and Heyo render it in the header.
+`rel="noreferrer"`.
 
 Omit either property to remove just that link. With an empty `footer` object,
-Grain retains only its color-mode control in the footer; Moss and Shade leave
-an empty footer, and Heyo omits the footer entirely.
+the sidebar omits the footer entirely.
 
 ## Verify links and keyboard access
 

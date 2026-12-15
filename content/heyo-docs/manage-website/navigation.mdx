@@ -80,8 +80,8 @@ normal browser anchors; internal groups continue to use the configured router.
 
 ## Add pages without a section
 
-For a short, flat navigation list, omit both `section` and `icon`. Grain
-renders these pages directly as articles in the sidebar: there is no section
+For a short, flat navigation list, omit both `section` and `icon`. The
+sidebar renders these pages directly as articles: there is no section
 heading, icon, or collapsible control. They keep their configured order for
 the group switcher and previous/next article links.
 
@@ -102,7 +102,7 @@ does not add an item to the breadcrumb trail.
 ## Add an icon to one page
 
 Use an object with both `page` and `icon` to show a semantic icon beside one
-MDX page in the Grain sidebar. The page title still comes from the MDX
+MDX page in the sidebar. The page title still comes from the MDX
 frontmatter or heading.
 
 ```ts title="heyo-docs.config.ts"
@@ -173,8 +173,8 @@ to mirror the sidebar exactly:
 }
 ```
 
-Nested sections can be repeated to any depth. Grain renders them as indented,
-collapsible groups; their pages retain depth-first order for adjacent-page
+Nested sections can be repeated to any depth. The sidebar renders them as
+collapsible groups on a guide rail; their pages retain depth-first order for adjacent-page
 links.
 
 ## Add an OpenAPI section

@@ -8,7 +8,6 @@ export default heyoDocs({
   description:
     "Flat, dense, developer-first React components. Semantic tokens, hairline rings, no dark: variants.",
   content: "content/heyo-ui",
-  theme: "heyo",
   ai: docsAi,
   navigation: [
     { label: "Readme", href: "https://heyo.sh" },

@@ -13,7 +13,7 @@ the optional API request proxy separate from static content.
 ## Recommended: create a project
 
 Use the creator with the Astro template. Remove the flags if you would rather
-pick the template, deployment, theme, and package manager in the wizard.
+pick the template, deployment, and package manager in the wizard.
 
 <CodeBlockGroup defaultValue="bun" variant="line">
   <CodeBlock language="bash" title="bun">
@@ -41,14 +41,14 @@ yarn dev`}
 The generated site is a standalone documentation project rather than an
 installation inside another Astro app. Its `content/` directory contains the
 source MDX, while `heyo-docs.config.ts` defines navigation, branding, metadata,
-and the active theme. The minimal starter derives its Documentation sidebar from
+and the initial color mode. The minimal starter derives its Documentation sidebar from
 `content/index.mdx`; add `groups` only when you need a curated structure.
 
 ## Manual, minimal installation
 
 Use the following integration when docs belong inside an existing Astro site.
 It is deliberately the smallest useful setup: static MDX routes and the
-documentation UI. Use the generated project when you also need the theme
+documentation UI. Use the generated project when you also need the color-mode
 switcher, icon mapping, resource routes, OpenAPI reference pages, or the
 server-side **Try it** proxy.
 
@@ -59,19 +59,19 @@ and Tailwind v4. Add the missing packages if it does not.
 
 <CodeBlockGroup defaultValue="bun" variant="line">
   <CodeBlock language="bash" title="bun">
-    {`bun add @heyo-sh/heyo-docs @astrojs/react @fontsource-variable/figtree shadcn tw-animate-css
+    {`bun add @heyo-sh/heyo-docs @astrojs/react @fontsource-variable/figtree
 bun add -d @tailwindcss/vite tailwindcss`}
   </CodeBlock>
   <CodeBlock language="bash" title="npm">
-    {`npm install @heyo-sh/heyo-docs @astrojs/react @fontsource-variable/figtree shadcn tw-animate-css
+    {`npm install @heyo-sh/heyo-docs @astrojs/react @fontsource-variable/figtree
 npm install -D @tailwindcss/vite tailwindcss`}
   </CodeBlock>
   <CodeBlock language="bash" title="pnpm">
-    {`pnpm add @heyo-sh/heyo-docs @astrojs/react @fontsource-variable/figtree shadcn tw-animate-css
+    {`pnpm add @heyo-sh/heyo-docs @astrojs/react @fontsource-variable/figtree
 pnpm add -D @tailwindcss/vite tailwindcss`}
   </CodeBlock>
   <CodeBlock language="bash" title="yarn">
-    {`yarn add @heyo-sh/heyo-docs @astrojs/react @fontsource-variable/figtree shadcn tw-animate-css
+    {`yarn add @heyo-sh/heyo-docs @astrojs/react @fontsource-variable/figtree
 yarn add -D @tailwindcss/vite tailwindcss`}
   </CodeBlock>
 </CodeBlockGroup>
@@ -87,7 +87,6 @@ export default heyoDocs({
   title: "Acme Docs",
   description: "Documentation for Acme.",
   content: "content",
-  theme: "grain",
   groups: [
     {
       group: "Documentation",
@@ -111,7 +110,7 @@ description: Start here.
 Your documentation is ready.
 ```
 
-### 3. Connect Astro and the theme
+### 3. Connect Astro and the styles
 
 `heyoDocsAstro` registers the Vite-powered MDX/content pipeline with Astro.
 Setting `output: "static"` tells Astro to emit the documentation paths during
@@ -138,7 +137,7 @@ Nothing has to run in the browser for a reader to see the text.
 
 ```css title="src/styles/app.css"
 @import "@fontsource-variable/figtree";
-@import "@heyo-sh/heyo-docs/theme/grain.css";
+@import "@heyo-sh/heyo-docs/theme/heyo.css";
 
 :root {
   --heyo-docs-font-family: "Figtree Variable", sans-serif;
@@ -283,7 +282,7 @@ assets on both targets.
 
 ### What is not dynamic
 
-Theme selection, local search, sidebar navigation, and endpoint rendering are
+Color-mode selection, local search, sidebar navigation, and endpoint rendering are
 browser interactions backed by static page data and assets. They do not require
 Astro SSR. The adapter function is reserved for actions that genuinely need a
 server: the optional API request proxy and AI chat.
