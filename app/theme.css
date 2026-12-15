@@ -36,24 +36,6 @@
 }
 
 /*
- * Heyo Docs 5 renders the header links as heyo-ui `link` buttons, which have no
- * padding, inside a `nav` it does not style, so neighbouring links touch
- * ("ReadmeGitHub") and take the 16px button text. Space them and keep the
- * header's text size until Heyo Docs does this itself.
- */
-.heyo-docs-header-links {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 4);
-  margin-right: calc(var(--spacing) * 2);
-}
-
-.heyo-docs-header-links > a {
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
-}
-
-/*
  * The documentation theme styles MDX prose with descendant selectors on its
  * content container (`[&_p]:my-5`, `[&_ul]:pl-6`, `[&_h3]:text-lg`, …). A
  * preview lives inside that container, so those rules reach into the rendered

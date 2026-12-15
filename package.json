@@ -16,7 +16,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@fontsource-variable/figtree": "^5.3.1",
-    "@heyo-sh/heyo-docs": "^5.0.0",
+    "@heyo-sh/heyo-docs": "^5.0.3",
     "@heyo-sh/heyo-ui": "^0.6.0",
     "@lucasmarkes/hairline": "^0.5.1",
     "@react-router/node": "8.5.4",
