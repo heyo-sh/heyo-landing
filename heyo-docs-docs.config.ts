@@ -6,9 +6,8 @@ export default heyoDocs({
   siteUrl: "https://heyo.sh/heyo-docs",
   title: "Heyo Docs",
   description:
-    "A themeable documentation toolkit for React Router and Astro.",
+    "A documentation toolkit built on heyo-ui for React Router and Astro.",
   content: "content/heyo-docs",
-  theme: "heyo",
   navigation: [
     { label: "Readme", href: "https://heyo.sh" },
     { label: "GitHub", href: "https://github.com/heyo-sh/heyo-docs" },
@@ -67,11 +66,6 @@ export default heyoDocs({
           section: "Media",
           icon: "folder",
           pages: ["media/images", "media/video", "media/files"],
-        },
-        {
-          section: "Themes",
-          icon: "sun",
-          pages: ["themes/grain", "themes/shade", "themes/moss", "themes/heyo"],
         },
         {
           section: "Manage Website",

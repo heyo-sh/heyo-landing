@@ -46,15 +46,15 @@ export default heyoDocs({
 });
 ```
 
-Every built-in theme links the brand mark to `/`. When `logo` is present, it
-renders that image with empty alternative text because the surrounding link
-already carries the brand name. When no logo is configured, Grain and Shade
-show their built-in geometric mark; Moss shows that mark alongside the visible
-brand name. Include lettering in the logo asset when the mark alone would be
-ambiguous.
+The header links the brand mark to `/`. When `logo` is present, it renders
+that image with empty alternative text because the surrounding link already
+carries the brand name, and inverts it in dark mode so a monochrome mark stays
+visible. When no logo is configured, the header shows a square letter mark
+with the first letter of `name` beside the visible brand name. Include
+lettering in the logo asset when the mark alone would be ambiguous.
 
-Keep the header asset small and legible. Grain and Shade render logos at up to
-24 pixels high; Moss permits up to 28 pixels and caps its width. An SVG in
+Keep the header asset small and legible. Logos render at up to 24 pixels high
+and 144 pixels wide. An SVG in
 `public/logo.svg` is a good default because its `/logo.svg` URL works at every
 nested documentation route.
 

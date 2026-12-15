@@ -1,30 +1,62 @@
 ---
 title: Appearance
-description: Choose a built-in theme, color mode, primary and secondary colors, and CSS token overrides.
+description: Set the initial color mode, primary and secondary colors, and CSS token overrides for the heyo-ui documentation interface.
 ---
 
 # Appearance
 
-Heyo Docs includes four responsive documentation themes, each with a sticky
-header, sidebar navigation, local search, a reading column, and a desktop table
-of contents. Theme choice and initial color mode are configured in
+Every Heyo Docs site renders with one responsive interface built on
+[heyo-ui](https://heyo.sh/heyo-ui/introduction): a sticky header, sidebar
+navigation, local search, a reading column, and a desktop table of contents.
+The initial color mode and accent colors are configured in
 `heyo-docs.config.ts`; deeper visual changes are ordinary project CSS.
 
-## Select the theme and initial mode
+<Callout type="tip" title="You are looking at it">
+  This site renders with the same interface, so every page on it is the
+  preview.
+</Callout>
+
+## The interface
+
+<Properties>
+  <Property name="Monochrome accent" type="--primary">
+    The primary colour is the inverse of the page — near-black on light,
+    near-white on dark. A blue primary button competes with a blue callout for
+    the same glance; an ink-coloured one never does, which leaves hue free to
+    signal status.
+  </Property>
+  <Property name="Flat surfaces" type="--sidebar">
+    The sidebar shares the page fill instead of floating on a tint of its own.
+    Separation is a single hairline.
+  </Property>
+  <Property name="Translucent edges" type="--border">
+    A solid grey line has to be re-picked for every surface it might sit on; a
+    translucent one is correct on all of them.
+  </Property>
+  <Property name="Dense type" type="12 / 13 / 14 / 16px">
+    Hierarchy comes from weight and colour rather than size, so a page of
+    reference material stays scannable without growing.
+  </Property>
+</Properties>
+
+Search and the group switcher live in the sidebar head, the breadcrumb owns the
+header, and colour mode is toggled from the header so it stays reachable while
+the sidebar is a closed drawer.
+
+<Callout type="note" title="Documenting a heyo-ui application">
+  Because the documentation and the component library share a type scale,
+  shadows and radii, a live heyo-ui preview inside an MDX page is measured with
+  the same ruler as the prose around it.
+</Callout>
+
+## Select the initial mode
 
 ```ts title="heyo-docs.config.ts"
 export default heyoDocs({
   content: "content",
-  theme: "grain",
   mode: "system",
 });
 ```
-
-Choose one of the built-in theme names: `grain`, `shade`, `moss`, or `heyo`.
-The
-configuration validates theme names, so an unavailable theme fails instead of
-falling back silently. The selected framework integration generates and loads
-the matching theme stylesheet automatically.
 
 `mode` accepts three values:
 
@@ -34,9 +66,9 @@ the matching theme stylesheet automatically.
 | `light`  | Start with the light palette.                         |
 | `dark`   | Start with the dark palette.                          |
 
-The generated theme provider stores a reader's manual choice in local storage
+The generated mode provider stores a reader's manual choice in local storage
 under `heyo-docs-theme`. That stored preference takes precedence over `mode` on
-later visits. The theme toggle changes the current reader preference; it does
+later visits. The color-mode toggle changes the current reader preference; it does
 not rewrite the project configuration.
 
 ## Set primary and secondary colors
@@ -53,7 +85,7 @@ export default heyoDocs({
 });
 ```
 
-The active theme passes these values to its layout as the `--primary` and
+The layout receives these values as the `--primary` and
 `--secondary` CSS custom properties. Standard CSS formats such as hex, RGB,
 HSL, and OKLCH work as long as the browser can parse them.
 
@@ -83,30 +115,37 @@ project, use `app/app.css`:
 }
 ```
 
-Every built-in theme exposes shadcn-style CSS variables for background,
+The interface exposes semantic CSS variables for background,
 foreground, card, popover, primary, secondary, muted, accent, destructive,
 border, input, ring, sidebar, and radius values. Override the variables rather
 than trying to restyle generated markup one component at a time.
 
 The equivalent stylesheet is `src/styles/app.css` in generated Astro projects.
 
-## How theme styles load
+## How the styles load
 
 React Router and Astro projects import `virtual:heyo-docs-theme.css` from their
-root document. The official templates already contain these imports, so changing `theme` updates the stylesheet with
-the rest of the generated documentation model.
+root document. The official templates already contain this import, and it loads
+the interface stylesheet together with the heyo-ui tokens it is built on.
 
-Do not import `@heyo-sh/heyo-docs/theme/*.css` again in a generated project:
-the duplicate stylesheet adds the base theme twice and can make CSS ordering
+Do not import `@heyo-sh/heyo-docs/theme/heyo.css` again in a generated project:
+the duplicate stylesheet adds the base styles twice and can make CSS ordering
 hard to predict.
 
 If an application renders `DocsApp` without an official framework adapter, it
-does not get the generated import. Load exactly the same theme as the
-configuration once from that application's root entry or root stylesheet:
+does not get the generated import. Load the stylesheet once from that
+application's root entry or root stylesheet:
 
 ```ts title="src/main.tsx"
-import "@heyo-sh/heyo-docs/theme/shade.css";
+import "@heyo-sh/heyo-docs/theme/heyo.css";
 ```
 
 For a broad design-system change, first change a token and verify both light
 and dark modes before adding selector overrides.
+
+<Callout type="note" title="Upgrading from Heyo Docs 4">
+  Version 5 removed the `grain`, `shade`, and `moss` themes. Delete `theme`
+  from `heyo-docs.config.ts`, remove the named theme import and the `theme` and
+  `themeComponents` props from `<DocsApp>`, and keep `mode` for the initial
+  appearance.
+</Callout>

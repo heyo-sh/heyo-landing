@@ -46,7 +46,6 @@ const browserDependencies = [
   "@heyo-sh/heyo-docs/model",
   "@heyo-sh/heyo-docs/navigation",
   "@heyo-sh/heyo-docs/seo/react-router",
-  "@heyo-sh/heyo-docs/theme/heyo",
   "@heyo-sh/heyo-docs/theme/provider",
   "@heyo-sh/heyo-docs/theme/script",
   "@remixicon/react",

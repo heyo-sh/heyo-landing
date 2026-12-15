@@ -16,7 +16,7 @@ const projects: Project[] = [
   {
     title: "heyo docs",
     description:
-      "A themeable documentation toolkit for React Router and Astro — with MDX, search, OpenAPI, and SEO built in.",
+      "A documentation toolkit built on heyo-ui for React Router and Astro — with MDX, search, OpenAPI, and SEO built in.",
     href: "https://heyo.sh",
     cta: "Explore docs",
     illustration: "docs",

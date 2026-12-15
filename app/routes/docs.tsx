@@ -7,11 +7,11 @@ import {
 import { changelogGroupForPage } from "@heyo-sh/heyo-docs/navigation";
 import { openApiEndpointDetail } from "@heyo-sh/heyo-docs/openapi";
 import { docsSeoMeta } from "@heyo-sh/heyo-docs/seo/react-router";
-import { heyoTheme } from "@heyo-sh/heyo-docs/theme/heyo";
 import { useDocsTheme } from "@heyo-sh/heyo-docs/theme/provider";
 import type { OpenApiEndpoint } from "@heyo-sh/heyo-docs/types";
 import {
   Link,
+  redirect,
   useLoaderData,
   useParams,
   type ClientLoaderFunctionArgs,
@@ -29,6 +29,20 @@ import { openApiDocuments } from "virtual:heyo-docs-openapi";
 import { openApiEndpoints } from "virtual:heyo-docs-openapi/index";
 
 const DOCS_BASE_PATH = "/heyo-docs";
+
+/**
+ * Pages that no longer exist, permanently redirected to where their topic is
+ * covered now, so links and search results that still point at them land on a
+ * page instead of a 404. Heyo Docs 5 removed the bundled themes and Next.js.
+ */
+const MOVED_PAGES: Record<string, string> = {
+  "/themes/grain": "/manage-website/appearance",
+  "/themes/shade": "/manage-website/appearance",
+  "/themes/moss": "/manage-website/appearance",
+  "/themes/heyo": "/manage-website/appearance",
+  "/framework/nextjs": "/framework/react-router",
+  "/deploying/vercel": "/deploying/cloudflare",
+};
 
 function pathnameFor(params: Record<string, string | undefined>): string {
   const path = params["*"]?.replace(/^\/+|\/+$/g, "");
@@ -58,6 +72,9 @@ export async function loader({ params }: LoaderFunctionArgs) {
   const model = createDocsModel(config, pages, [], openApiEndpoints);
   const page = findDocsPage(model.pages, pathname);
   const endpoint = findOpenApiEndpoint(model.endpoints, pathname);
+  const moved = MOVED_PAGES[pathname];
+  if (!page && !endpoint && moved)
+    throw redirect(`${DOCS_BASE_PATH}${moved}/`, 301);
   if (!page && !endpoint) throw new Response("Not Found", { status: 404 });
 
   if (!endpoint) return {};
@@ -148,7 +165,6 @@ function DocsShell({
       openApiRequestUrl="/heyo-docs-internal/openapi-request"
       pages={pages}
       pathname={pathname}
-      theme={heyoTheme}
       isDark={mounted ? resolvedTheme === "dark" : undefined}
       onThemeToggle={mounted ? toggleTheme : undefined}
     />

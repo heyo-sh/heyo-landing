@@ -6,8 +6,8 @@
  * site, and the heyo-ui tokens the component documentation previews need. One
  * entry means one `@layer theme`, one preflight, and no duplicated utilities.
  *
- * The `heyo` documentation theme is modelled on heyo-ui, so the two agree on
- * the type scale, the shadows and the radii. Nothing has to be scoped: a
+ * Heyo Docs is built on heyo-ui, so the two agree on the type scale, the
+ * shadows and the radii. Nothing has to be scoped: a
  * preview and the page around it are measured with the same ruler.
  */
 
@@ -33,6 +33,24 @@
 @theme inline {
   --font-sans: var(--heyo-docs-font-family);
   --font-mono: var(--heyo-docs-font-mono);
+}
+
+/*
+ * Heyo Docs 5 renders the header links as heyo-ui `link` buttons, which have no
+ * padding, inside a `nav` it does not style, so neighbouring links touch
+ * ("ReadmeGitHub") and take the 16px button text. Space them and keep the
+ * header's text size until Heyo Docs does this itself.
+ */
+.heyo-docs-header-links {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  margin-right: calc(var(--spacing) * 2);
+}
+
+.heyo-docs-header-links > a {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
 }
 
 /*

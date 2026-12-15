@@ -8,7 +8,6 @@ export default heyoDocs({
   description:
     "A themeable, TypeScript-first status page for React Router and Astro.",
   content: "content/heyo-status",
-  theme: "heyo",
   ai: docsAi,
   navigation: [
     { label: "Readme", href: "https://heyo.sh" },
